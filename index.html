@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Master - Game Edukasi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="latar"></div>
+
+  <main class="kontainer">
+
+    <!-- HALAMAN UTAMA -->
+    <section id="layar-utama" class="layar aktif">
+      <div class="logo">🎓</div>
+      <h1>Kuis Master</h1>
+      <p class="sub">Uji wawasan pendidikanmu dengan soal acak!</p>
+
+      <div class="info-kotak">
+        <div><strong id="total-soal">0</strong><span>Bank soal</span></div>
+        <div><strong id="skor-terbaik">0</strong><span>Skor terbaik</span></div>
+      </div>
+
+      <label class="pilih-jumlah">Jumlah soal:
+        <select id="jumlah">
+          <option value="10">10 soal</option>
+          <option value="20">20 soal</option>
+          <option value="30">30 soal</option>
+          <option value="50">50 soal</option>
+        </select>
+      </label>
+
+      <button class="tombol utama" id="btn-mulai">▶ Mulai Main</button>
+      <button class="tombol sekunder" id="btn-aturan">📜 Aturan Permainan</button>
+    </section>
+
+    <!-- ATURAN -->
+    <section id="layar-aturan" class="layar">
+      <h2>📜 Aturan Permainan</h2>
+      <ul class="daftar-aturan">
+        <li>Soal dipilih <b>acak</b> dari lebih dari 100 soal pendidikan.</li>
+        <li>Tiap soal punya 4 pilihan jawaban dan waktu <b>20 detik</b>.</li>
+        <li>Jawaban benar: <b>+10 poin</b> ditambah bonus kecepatan (maksimal +5).</li>
+        <li>Jawaban salah atau waktu habis: <b>0 poin</b>.</li>
+        <li>Tombol <b>50:50</b> bisa dipakai <b>1 kali</b> per permainan.</li>
+        <li>Kamu juga bisa menekan tombol keyboard <b>1, 2, 3, 4</b> untuk menjawab.</li>
+        <li>Di akhir permainan kamu akan melihat skor, predikat, dan pembahasan jawaban.</li>
+      </ul>
+      <button class="tombol utama" id="btn-kembali">⬅ Kembali</button>
+    </section>
+
+    <!-- PERMAINAN -->
+    <section id="layar-game" class="layar">
+      <div class="bar-atas">
+        <div class="chip">Soal <b id="nomor">1/10</b></div>
+        <div class="chip">⭐ <b id="skor">0</b></div>
+        <div class="chip" id="chip-waktu">⏱ <b id="waktu">20</b>s</div>
+        <button class="chip tombol-kecil" id="btn-suara" title="Suara">🔊</button>
+      </div>
+
+      <div class="progres"><div id="progres"></div></div>
+      <div class="waktu-bar"><div id="waktu-bar"></div></div>
+
+      <div class="kartu-soal">
+        <span class="kategori" id="kategori">Kategori</span>
+        <h2 id="tanya">Pertanyaan</h2>
+      </div>
+
+      <div id="pilihan" class="pilihan"></div>
+
+      <p id="umpan" class="umpan"></p>
+
+      <div class="aksi">
+        <button class="tombol sekunder" id="btn-bantuan">🎯 50:50</button>
+        <button class="tombol utama sembunyi" id="btn-lanjut">Soal berikutnya ➡</button>
+      </div>
+    </section>
+
+    <!-- HASIL -->
+    <section id="layar-hasil" class="layar">
+      <div class="logo" id="emoji-hasil">🏆</div>
+      <h2 id="predikat">Predikat</h2>
+      <div class="skor-besar"><span id="skor-akhir">0</span><small>poin</small></div>
+      <p id="rekor" class="rekor"></p>
+
+      <div class="info-kotak">
+        <div><strong id="jml-benar" class="hijau">0</strong><span>Benar</span></div>
+        <div><strong id="jml-salah" class="merah">0</strong><span>Salah</span></div>
+        <div><strong id="persen">0%</strong><span>Akurasi</span></div>
+      </div>
+
+      <details class="tinjau">
+        <summary>🔍 Lihat pembahasan</summary>
+        <div id="daftar-tinjau"></div>
+      </details>
+
+      <button class="tombol utama" id="btn-ulang">🔁 Main Lagi</button>
+      <button class="tombol sekunder" id="btn-menu">🏠 Menu Utama</button>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
