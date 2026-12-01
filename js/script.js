@@ -213,6 +213,7 @@ function mulaiGame() {
   bantuanTersedia = true;
   riwayat = [];
   $("skor").textContent = "0";
+  mulaiMusik();
   tampilLayar("layar-game");
   tampilSoal();
 }
@@ -329,6 +330,7 @@ function pakaiBantuan() {
 }
 
 function tampilHasil() {
+  hentikanMusik();
   const total = soalGame.length;
   const persen = Math.round((jmlBenar / total) * 100);
 
@@ -376,9 +378,54 @@ function tampilHasil() {
 }
 
 function keMenu() {
+  hentikanMusik();
   clearInterval(timer);
   $("skor-terbaik").textContent = ambilSkorTerbaik();
   tampilLayar("layar-utama");
+}
+
+// ===================== MUSIK LATAR =====================
+let musikAktif = true;
+let musikTimer = null;
+let langkahMusik = 0;
+const MELODI = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
+const BAS = [131, 147, 131, 196];
+
+function notaMusik(frek, durasi, tipe, vol) {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = tipe;
+  osc.frequency.value = frek;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durasi);
+  osc.start();
+  osc.stop(audioCtx.currentTime + durasi);
+}
+
+function mulaiMusik() {
+  if (!musikAktif || musikTimer) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) { return; }
+  langkahMusik = 0;
+  musikTimer = setInterval(() => {
+    try {
+      notaMusik(MELODI[langkahMusik % MELODI.length], 0.25, "triangle", 0.05);
+      if (langkahMusik % 4 === 0) {
+        notaMusik(BAS[(langkahMusik / 4) % BAS.length], 0.5, "sine", 0.06);
+      }
+    } catch (e) { /* abaikan */ }
+    langkahMusik++;
+  }, 300);
+}
+
+function hentikanMusik() {
+  clearInterval(musikTimer);
+  musikTimer = null;
 }
 
 // ===================== EVENT =====================
@@ -392,6 +439,12 @@ $("btn-menu").addEventListener("click", keMenu);
 $("btn-suara").addEventListener("click", () => {
   suaraAktif = !suaraAktif;
   $("btn-suara").textContent = suaraAktif ? "🔊" : "🔇";
+});
+$("btn-musik").addEventListener("click", () => {
+  musikAktif = !musikAktif;
+  $("btn-musik").textContent = musikAktif ? "🎵" : "🔕";
+  if (musikAktif && $("layar-game").classList.contains("aktif")) mulaiMusik();
+  else hentikanMusik();
 });
 
 // jawab dengan keyboard (1-4) dan Enter untuk lanjut
